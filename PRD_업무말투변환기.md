@@ -118,7 +118,7 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 | 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+) | 프레임워크 없음 |
 | 백엔드 | Python 3.11+ / FastAPI / Uvicorn | |
 | AI 연동 | 최신 langchain / langchain-upstage | |
-| AI 모델 | Upstage Solar-Pro3 | |
+| AI 모델 | Upstage solar-pro3 | |
 | 환경 변수 | python-dotenv | `.env` 파일 관리 |
 | 버전 관리 | Git / GitHub | |
 | 배포 | Vercel | 프론트엔드와 백엔드 배포 |
@@ -203,6 +203,7 @@ PROMPTS = {
 ```
 biztalk_antigravity/
 │
+├── .venv/                    # Python 가상환경 (git 제외)
 ├── backend/
 │   ├── main.py                 # FastAPI 앱 + CORS 설정
 │   ├── routers/
