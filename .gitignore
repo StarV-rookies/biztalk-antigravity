@@ -1,1 +1,25 @@
+# Environment variables & secrets (CRITICAL)
 .env
+.env.*
+*.pem
+*.key
+
+# Python virtual environment & caches
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Agent & IDE configurations
+.agents/
+.vscode/
+.idea/
+mcp_config.json
+
+# OS metadata
+.DS_Store
+Thumbs.db

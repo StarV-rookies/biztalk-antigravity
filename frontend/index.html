@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizTalk Antigravity — 프리미엄 AI 업무 말투 변환기</title>
+    <!-- Goolge Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 배경 매쉬 그라디언트 애니메이션 효과 -->
+    <div class="bg-blur-wrapper">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- 상단 헤더 -->
+        <header class="app-header">
+            <div class="brand-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">Powered by Upstage Solar-Pro</span>
+            </div>
+            <h1 class="gradient-title">BizTalk Antigravity</h1>
+            <p class="subtitle">거친 메신저 말투도 한 번의 클릭으로 완벽하고 품격 있는 비즈니스 언어로 변환하세요.</p>
+        </header>
+
+        <!-- 메인 인터페이스 -->
+        <main class="main-content">
+            <!-- 퀵 템플릿 추천 칩 -->
+            <div class="quick-templates">
+                <span class="quick-title">⚡ 빠른 예시:</span>
+                <button type="button" class="template-chip" data-text="내일까지 보고서 제출 어려울 것 같아요">📄 보고 연기</button>
+                <button type="button" class="template-chip" data-text="이 관련해서 언제 회신 주실 수 있나요?">📩 자료 요청</button>
+                <button type="button" class="template-chip" data-text="오늘 회의는 일정 문제로 참석 힘들 것 같습니다">🗓️ 회의 불참</button>
+                <button type="button" class="template-chip" data-text="요청하신 건 확인 후 다시 말씀드리겠습니다">✅ 요청 확인</button>
+            </div>
+
+            <!-- 메인 카드 (입력 및 설정) -->
+            <section class="glass-card main-card">
+                <!-- 1. 수신 대상 선택 탭 -->
+                <div class="section-group">
+                    <div class="section-header">
+                        <span class="step-num">01</span>
+                        <h2 class="section-title">수신 대상 선택</h2>
+                    </div>
+                    
+                    <div class="target-grid" id="targetGrid">
+                        <button type="button" class="target-card active" data-target="boss">
+                            <div class="target-icon-box">👨‍💼</div>
+                            <div class="target-info">
+                                <span class="target-name">상사 / 임원</span>
+                                <span class="target-desc">격식 있고 공손한 보고 어조</span>
+                            </div>
+                            <div class="check-mark">✓</div>
+                        </button>
+
+                        <button type="button" class="target-card" data-target="colleague">
+                            <div class="target-icon-box">🤝</div>
+                            <div class="target-info">
+                                <span class="target-name">타팀 동료</span>
+                                <span class="target-desc">정중하고 협조적인 어조</span>
+                            </div>
+                            <div class="check-mark">✓</div>
+                        </button>
+
+                        <button type="button" class="target-card" data-target="client">
+                            <div class="target-icon-box">🏢</div>
+                            <div class="target-info">
+                                <span class="target-name">고객 / 외부</span>
+                                <span class="target-desc">친절하고 신뢰감 있는 어조</span>
+                            </div>
+                            <div class="check-mark">✓</div>
+                        </button>
+
+                        <button type="button" class="target-card" data-target="team">
+                            <div class="target-icon-box">💬</div>
+                            <div class="target-info">
+                                <span class="target-name">팀 내 동료</span>
+                                <span class="target-desc">간결하고 실무 중심 어조</span>
+                            </div>
+                            <div class="check-mark">✓</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 원문 입력 폼 -->
+                <div class="section-group">
+                    <div class="section-header">
+                        <div class="title-left">
+                            <span class="step-num">02</span>
+                            <h2 class="section-title">원문 메세지 작성</h2>
+                        </div>
+                        <span class="char-badge" id="charBadge">0자</span>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="inputText" 
+                            placeholder="메신저에 쓰듯 편하게 작성해보세요. (예: 내일까지 보고서 못 줄거 같아 먼저 검토 부탁)"
+                            rows="4"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button type="button" class="clear-btn" id="clearBtn" title="지우기">✕ 내용 지우기</button>
+                            <span class="shortcut-tip">Tip: Ctrl + Enter 누르면 바로 변환</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 변환 버튼 -->
+                <button type="button" id="convertBtn" class="convert-action-btn">
+                    <span class="btn-glow"></span>
+                    <span class="btn-content">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-label">업무 말투로 변환하기</span>
+                    </span>
+                    <div class="spinner hidden" id="spinner"></div>
+                </button>
+            </section>
+
+            <!-- 결과 출력 카드 -->
+            <section class="glass-card result-card" id="resultSection">
+                <div class="result-header">
+                    <div class="result-title-group">
+                        <span class="status-indicator" id="statusIndicator"></span>
+                        <h2>변환된 비즈니스 메세지</h2>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button type="button" id="copyBtn" class="action-pill copy-pill" disabled>
+                            <span class="pill-icon">📋</span>
+                            <span class="pill-text">클립보드 복사</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-container">
+                    <textarea 
+                        id="outputText" 
+                        placeholder="상단에 메세지를 작성하고 [변환하기] 버튼을 누르면 인공지능이 정제된 문장을 생성합니다." 
+                        readonly 
+                        rows="6"
+                    ></textarea>
+                    
+                    <div class="result-stats hidden" id="resultStats">
+                        <span class="stat-item">⏱️ 소요시간: <strong id="responseTime">0.4s</strong></span>
+                        <span class="stat-item">📊 변환 상태: <strong id="audienceBadge">상사/임원 톤</strong></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 토스트 안내 -->
+        <div id="toast" class="toast-container hidden">
+            <span class="toast-icon">✨</span>
+            <span class="toast-message" id="toastMessage">메세지가 복사되었습니다!</span>
+        </div>
+
+        <footer class="app-footer">
+            <p>BizTalk Antigravity Engine © 2026. Built with Upstage Solar-Pro & FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
