@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyBtn = document.getElementById('copyBtn');
     const clearBtn = document.getElementById('clearBtn');
     const spinner = document.getElementById('spinner');
-    const btnContent = convertBtn.querySelector('.btn-content');
     const btnLabel = convertBtn.querySelector('.btn-label');
     const templateChips = document.querySelectorAll('.template-chip');
     const toast = document.getElementById('toast');
@@ -25,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         team: '팀 내 동료 톤'
     };
 
-    // 1. 글자 수 갱신 함수
+    // 1. 글자 수 갱신
     function updateCharCount() {
         const len = inputText.value.length;
         charBadge.textContent = `${len}자`;
@@ -46,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             inputText.value = chip.dataset.text;
             updateCharCount();
             inputText.focus();
-            showToast('⚡ 예시 문장이 입력되었습니다.');
+            showToast('예시 문장이 입력되었습니다.');
         });
     });
 
@@ -59,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. 키보드 단축키 (Ctrl + Enter 또는 Cmd + Enter)
+    // 5. 단축키 (Ctrl + Enter 또는 Cmd + Enter)
     inputText.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
@@ -67,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 6. 타이핑 애니메이션 효과
+    // 6. 타이핑 애니메이션
     function typeEffect(element, text, speed = 15) {
         element.value = '';
         let i = 0;
@@ -82,12 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }, speed);
     }
 
-    // 7. 변환 API 비동기 실행
+    // 7. API 비동기 변환 실행
     async function convertTone() {
         const text = inputText.value.trim();
 
         if (!text) {
-            showToast('⚠️ 변환할 원문 내용을 먼저 작성해 주세요.');
+            showToast('변환할 원문 내용을 먼저 작성해 주세요.');
             inputText.focus();
             return;
         }
@@ -116,31 +115,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const endTime = performance.now();
             const duration = ((endTime - startTime) / 1000).toFixed(2);
 
-            // 결과 적용 및 타이핑 효과
             typeEffect(outputText, data.converted_text);
             copyBtn.disabled = false;
 
-            // 통계 표시
             responseTimeEl.textContent = `${duration}s`;
             audienceBadgeEl.textContent = targetNames[selectedTarget] || selectedTarget;
             resultStats.classList.remove('hidden');
 
-            showToast('✨ 완벽하게 업무 말투로 변환되었습니다!');
+            showToast('자연스러운 비즈니스 어조로 변환되었습니다.');
 
         } catch (error) {
             console.error('Tone conversion error:', error);
-            showToast(`❌ 변환 실패: ${error.message}`);
+            showToast(`변환 실패: ${error.message}`);
         } finally {
             setLoading(false);
         }
     }
 
-    // 8. 로딩 상태 제어
+    // 8. 로딩 상태
     function setLoading(isLoading) {
         if (isLoading) {
             convertBtn.disabled = true;
             spinner.classList.remove('hidden');
-            btnLabel.textContent = '인공지능이 변환 중입니다...';
+            btnLabel.textContent = '자연스러운 어조로 변환 중...';
         } else {
             convertBtn.disabled = false;
             spinner.classList.add('hidden');
@@ -148,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 9. 복사하기 기능
+    // 9. 복사 기능
     async function copyToClipboard() {
         const textToCopy = outputText.value;
         if (!textToCopy) return;
@@ -160,14 +157,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 outputText.select();
                 document.execCommand('copy');
             }
-            showToast('📋 변환 문장이 클립보드에 복사되었습니다!');
+            showToast('클립보드에 복사되었습니다.');
         } catch (err) {
             console.error('Copy failed:', err);
-            showToast('⚠️ 복사 실패: 직접 텍스트를 선택하여 복사해 주세요.');
+            showToast('복사 실패: 텍스트를 직접 선택해 주세요.');
         }
     }
 
-    // 10. 토스트 메시지
+    // 10. 토스트
     let toastTimeout;
     function showToast(message) {
         toastMessage.textContent = message;
@@ -179,7 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     }
 
-    // 이벤트 묶기
     convertBtn.addEventListener('click', convertTone);
     copyBtn.addEventListener('click', copyToClipboard);
 });
