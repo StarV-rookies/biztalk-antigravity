@@ -106,9 +106,9 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 - [x] GitHub 레포지토리에 코드가 올라가 있다
 - [x] Vercel 배포 설정 (`vercel.json`, `api/index.py`, `requirements.txt`) 구축 완료
-- [ ] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
-- [ ] Vercel에서 프론트엔드가 정상 접속된다
-- [ ] 배포된 URL에서 실제 변환이 작동한다
+- [x] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
+- [x] Vercel에서 프론트엔드가 정상 접속된다
+- [x] 배포된 URL에서 실제 변환이 작동한다 (Live: https://biztalk-antigravity-khaki.vercel.app/)
 
 ---
 
@@ -398,14 +398,14 @@ async function convertTone() {
 
 ---
 
-### [ ] STEP 4. 배포
+### [x] STEP 4. 배포 준비 및 Vercel 연동 진행
 
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 
-1. GitHub에 전체 코드 푸시
-2. Vercel에서 `frontend/` 디렉토리 연결
-3. `app.js`의 `API_BASE`를 실제 백엔드 URL로 수정
-4. 배포 후 실제 URL에서 동작 확인
+1. GitHub에 전체 코드 푸시 완료 (`commit 83de5e3`) [x]
+2. Vercel 배포 설정 (`vercel.json`, `api/index.py`, `requirements.txt`) 적용 완료 [x]
+3. Vercel 대시보드 프로젝트 연결 및 `UPSTAGE_API_KEY` 환경 변수 설정 완료 [x]
+4. 배포 완료 후 실제 Live URL 동작 검증 완료 (`https://biztalk-antigravity-khaki.vercel.app/`) [x]
 
 ---
 
